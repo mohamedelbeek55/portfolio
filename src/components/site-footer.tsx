@@ -24,7 +24,7 @@ export function SiteFooter() {
         <div>
           <p className="font-serif text-2xl leading-tight text-ink">{profile.name}</p>
           <p className="mt-1 text-sm text-muted">
-            {profile.title} · Cairo, Egypt
+            {profile.title} · {profile.location}
           </p>
         </div>
 

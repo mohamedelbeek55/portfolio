@@ -1,16 +1,11 @@
-import { profile, sections } from "@/data/profile";
+import { Hero } from "@/components/hero";
+import { sections } from "@/data/profile";
 
-// Phase 2 shell: section anchors exist so the navigation works.
-// Each section is built in its own phase (hero 4, work 5, skills/about/contact 7).
+// Sections below the hero are stubs until their phase (work 5, skills/about/contact 7).
 export default function Home() {
   return (
     <main id="main-content" className="flex-1">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
-        <h1 className="font-serif text-5xl leading-[1.02] tracking-[-0.02em] text-ink sm:text-7xl">
-          {profile.name}
-        </h1>
-        <p className="mt-4 text-lg text-muted">{profile.title}</p>
-      </div>
+      <Hero />
 
       {sections.map((s) => (
         <section

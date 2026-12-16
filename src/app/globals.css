@@ -75,6 +75,28 @@
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Entrance motion (hero). Fill mode `both` holds the start state during delays. */
+  --animate-rise: rise 700ms var(--ease-out-soft) both;
+  --animate-draw: draw 800ms var(--ease-out-soft) both;
+  --animate-settle: settle 900ms var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes settle {
+    from {
+      translate: 0 0;
+    }
+  }
 }
 
 @layer base {
@@ -112,6 +134,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }

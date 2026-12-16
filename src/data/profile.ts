@@ -10,11 +10,15 @@ export const profile = {
     "I build full-stack web apps end to end — clean, responsive interfaces on the front, secure and tested APIs behind them — and ship them to production.",
   location: "Cairo, Egypt",
   availability: "Open to remote and on-site roles",
+  /**
+   * Hero portrait: a 3:4 crop of /images/mohamed.jpeg (graduation photo).
+   * When a higher-res headshot arrives, point src at it and update the size.
+   */
   photo: {
-    src: "/images/mohamed.jpeg",
-    alt: "Portrait of Mohamed Elbeek",
-    width: 960,
-    height: 1280,
+    src: "/images/mohamed-portrait.jpg",
+    alt: "Mohamed Elbeek in his graduation gown",
+    width: 360,
+    height: 480,
   },
   cvPath: "/Mohamed_Elbeek_CV.pdf",
   links: {

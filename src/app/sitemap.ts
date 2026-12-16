@@ -1,20 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
 
+// Project case-study URLs are added from src/data/projects.ts in a later phase.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://mohamedelbeek.com";
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/projects/ecommerce`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  return [{ url: siteUrl, changeFrequency: "monthly", priority: 1 }];
 }

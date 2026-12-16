@@ -1,13 +1,17 @@
 import { Hero } from "@/components/hero";
+import { WorkSection } from "@/components/work/work-section";
 import { sections } from "@/data/profile";
 
-// Sections below the hero are stubs until their phase (work 5, skills/about/contact 7).
+// Skills, About and Contact are stubs until phase 7.
 export default function Home() {
   return (
     <main id="main-content" className="flex-1">
       <Hero />
+      <WorkSection />
 
-      {sections.map((s) => (
+      {sections
+        .filter((s) => s.id !== "work")
+        .map((s) => (
         <section
           key={s.id}
           id={s.id}

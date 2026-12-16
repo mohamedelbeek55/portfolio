@@ -1,18 +1,18 @@
 // Skills, grouped. Source: PORTFOLIO_CONTEXT.md — list only what is real.
+// Array order is display order: the three layer groups come first.
 // Move an item from `currentlyExploring` into a group only after a shipped
 // project uses it.
 
 export interface SkillGroup {
   title: string;
   items: string[];
+  /** Ties the group to a layer of the "Front to Back" strip (same marker). */
+  layer?: "interface" | "api" | "data";
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Languages",
-    items: ["TypeScript", "JavaScript (ES6+)", "SQL", "C#", "C++", "Python"],
-  },
-  {
+    layer: "interface",
     title: "Frontend",
     items: [
       "React",
@@ -27,6 +27,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    layer: "api",
     title: "Backend",
     items: [
       "NestJS",
@@ -41,6 +42,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    layer: "data",
     title: "Databases",
     items: [
       "PostgreSQL",
@@ -52,6 +54,10 @@ export const skillGroups: SkillGroup[] = [
       "Prisma",
       "Mongoose",
     ],
+  },
+  {
+    title: "Languages",
+    items: ["TypeScript", "JavaScript (ES6+)", "SQL", "C#", "C++", "Python"],
   },
   {
     title: "Integrations",

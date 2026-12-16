@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { SplitSection } from "@/components/split-section";
 import { LayersStrip } from "@/components/work/layers-strip";
 import { ProjectLinks, StackList } from "@/components/work/project-links";
 import { caseStudySlugs, getProject, hasCaseStudy, projects, type Project } from "@/data/projects";
@@ -32,21 +33,6 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
       url: `/projects/${project.slug}`,
     },
   };
-}
-
-/** A labelled section: heading in a narrow left column on desktop. */
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section
-      aria-labelledby={id}
-      className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:gap-10 md:py-16"
-    >
-      <h2 id={id} className="font-serif text-3xl leading-tight text-ink md:col-span-4 lg:col-span-3">
-        {title}
-      </h2>
-      <div className="md:col-span-8 lg:col-span-9">{children}</div>
-    </section>
-  );
 }
 
 function nextCaseStudy(current: Project): Project {
@@ -115,12 +101,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
         )}
 
         {project.problem && (
-          <Section id="problem" title="The problem">
+          <SplitSection headingId="problem" title="The problem" className="py-12 md:py-16">
             <p className="max-w-2xl text-xl leading-relaxed text-ink/85">{project.problem}</p>
-          </Section>
+          </SplitSection>
         )}
 
-        <Section id="built" title="What I built">
+        <SplitSection headingId="built" title="What I built" className="py-12 md:py-16">
           <div className="flex flex-col gap-10">
             {project.layers && <LayersStrip layers={project.layers} />}
             {showDetails && (
@@ -137,10 +123,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
               </div>
             )}
           </div>
-        </Section>
+        </SplitSection>
 
         {project.decisions && project.decisions.length > 0 && (
-          <Section id="decisions" title="Key decisions">
+          <SplitSection headingId="decisions" title="Key decisions" className="py-12 md:py-16">
             <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
               {project.decisions.map((d, i) => (
                 <li key={d.title} className="grid gap-2 bg-bg p-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:p-7">
@@ -154,11 +140,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
                 </li>
               ))}
             </ol>
-          </Section>
+          </SplitSection>
         )}
 
         {project.images && project.images.length > 1 && (
-          <Section id="screens" title="Screens">
+          <SplitSection headingId="screens" title="Screens" className="py-12 md:py-16">
             <div className="grid gap-6">
               {project.images.slice(1).map((img) => (
                 <figure key={img.src} className="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -173,7 +159,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
                 </figure>
               ))}
             </div>
-          </Section>
+          </SplitSection>
         )}
 
       </article>

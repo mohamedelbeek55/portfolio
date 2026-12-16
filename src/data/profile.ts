@@ -8,6 +8,9 @@ export const profile = {
   stackLine: ["React", "Next.js", "NestJS", "Node.js", "TypeScript", "PostgreSQL", "Docker"],
   valueStatement:
     "I build full-stack web apps end to end — clean, responsive interfaces on the front, secure and tested APIs behind them — and ship them to production.",
+  /** About paragraph. Every claim here is stated in PORTFOLIO_CONTEXT.md. */
+  about:
+    "I'm a full-stack developer based in Cairo, Egypt. I graduated from Sinai University in June 2026 with a B.Sc. in Information Technology, and I've built and deployed projects across the whole stack: Angular and Next.js interfaces, NestJS and Express APIs, and PostgreSQL and MongoDB data layers, including websites for real clients.",
   location: "Cairo, Egypt",
   availability: "Open to remote and on-site roles",
   /**

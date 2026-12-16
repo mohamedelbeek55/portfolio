@@ -92,8 +92,8 @@ export function WorkSection() {
   const archive = projectsByTier("archive");
 
   return (
-    <section id="work" aria-labelledby="work-title" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+    <section id="work" aria-labelledby="work-title" className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="border-t border-line py-20 md:py-28">
         <header className="max-w-2xl">
           <h2 id="work-title" className="font-serif text-5xl leading-none tracking-[-0.02em] text-ink sm:text-6xl">
             Selected work

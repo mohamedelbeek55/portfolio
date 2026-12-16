@@ -1,7 +1,8 @@
 import { layerLabels, type ProjectLayers } from "@/data/projects";
 
 const order = ["interface", "api", "data"] as const;
-const markerColor = ["bg-accent", "bg-ink/40", "bg-ink/25"];
+/** Marker colour per layer, shared with the Skills section. */
+export const layerMarker = { interface: "bg-accent", api: "bg-ink/40", data: "bg-ink/25" } as const;
 
 /**
  * The "Front to Back" strip: one row per layer Mohamed built.
@@ -17,8 +18,8 @@ export function LayersStrip({
   compact?: boolean;
 }) {
   const rows = order
-    .map((key, index) => ({ key, index, items: layers[key] }))
-    .filter((r): r is { key: (typeof order)[number]; index: number; items: string[] } =>
+    .map((key) => ({ key, items: layers[key] }))
+    .filter((r): r is { key: (typeof order)[number]; items: string[] } =>
       Boolean(r.items?.length),
     );
 
@@ -26,7 +27,7 @@ export function LayersStrip({
 
   return (
     <dl className="layers-strip overflow-hidden rounded-2xl border border-line bg-surface">
-      {rows.map(({ key, index, items }, i) => (
+      {rows.map(({ key, items }, i) => (
         <div
           key={key}
           style={{ "--row": i } as React.CSSProperties}
@@ -37,7 +38,7 @@ export function LayersStrip({
           <dt className="flex items-center gap-2.5 self-start pt-0.5 text-[0.8125rem] font-semibold tracking-wide text-ink uppercase transition-colors group-hover/row:text-accent">
             <span
               aria-hidden="true"
-              className={`h-[2px] w-4 rounded-full transition-[width,background-color] duration-300 ease-out-soft group-hover/row:w-6 group-hover/row:bg-accent ${markerColor[index]}`}
+              className={`h-[2px] w-4 rounded-full transition-[width,background-color] duration-300 ease-out-soft group-hover/row:w-6 group-hover/row:bg-accent ${layerMarker[key]}`}
             />
             {layerLabels[key]}
           </dt>

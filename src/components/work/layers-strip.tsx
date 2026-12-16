@@ -7,8 +7,9 @@ export const layerMarker = { interface: "bg-accent", api: "bg-ink/40", data: "bg
 /**
  * The "Front to Back" strip: one row per layer Mohamed built.
  * Layers missing from the data are not rendered at all.
- * Rows slide in one after another on scroll (CSS scroll timeline, see
- * `.layers-strip` in globals.css) and light up on hover.
+ * On scroll, each row's marker draws in and the row settles into place, one
+ * after another (CSS scroll timeline, see `.layers-strip` in globals.css).
+ * Rows light up on hover.
  */
 export function LayersStrip({
   layers,
@@ -38,7 +39,7 @@ export function LayersStrip({
           <dt className="flex items-center gap-2.5 self-start pt-0.5 text-[0.8125rem] font-semibold tracking-wide text-ink uppercase transition-colors group-hover/row:text-accent">
             <span
               aria-hidden="true"
-              className={`h-[2px] w-4 rounded-full transition-[width,background-color] duration-300 ease-out-soft group-hover/row:w-6 group-hover/row:bg-accent ${layerMarker[key]}`}
+              className={`layers-marker h-[2px] w-4 origin-left rounded-full transition-[width,background-color] duration-300 ease-out-soft group-hover/row:w-6 group-hover/row:bg-accent ${layerMarker[key]}`}
             />
             {layerLabels[key]}
           </dt>

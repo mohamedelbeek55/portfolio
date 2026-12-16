@@ -1,133 +1,112 @@
-# Mohamed Elbeek — Backend Developer Portfolio
+# Mohamed Elbeek — Portfolio
 
-A production-quality, dark editorial and engineering-focused personal portfolio website for **Mohamed Elbeek**, Backend Developer. Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and Lucide icons.
+My personal site: who I am, what I build, and how to reach me.
+I'm a full-stack developer (React / Next.js on the front, NestJS / Node.js behind it) based in Cairo, Egypt.
 
----
+Live: https://portfolio-alpha-liard-14.vercel.app
 
-## 🛠 Tech Stack
+## The idea: Front to Back
 
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript (Strict mode)
-- **Styling**: Tailwind CSS v4 (Custom Dark Editorial Design System)
-- **Animation**: Framer Motion (respects `prefers-reduced-motion`)
-- **Icons**: Lucide React
-- **Typography**: Newsreader (Editorial Serif), Inter (Sans), JetBrains Mono (Technical Labels) via `next/font/google`
-- **SEO & Social**: Dynamic Open Graph / Twitter image generation via `next/og`, `robots.txt`, `sitemap.xml`, and Schema.org JSON-LD `Person` markup
-- **Target Deployment**: Vercel
+Every project is shown as the layers I built: **Interface**, **API** and **Data**.
+A project only lists the layers that were my own work, so a recruiter can see at a glance what I did at each level of the stack.
+The same three bands appear in the logo, the icons and the share images.
 
----
+## What's on the site
 
-## 🚀 Getting Started
+- **Home** (`/`): hero with my photo and title, selected work, skills, about and contact.
+- **Case studies** (`/projects/[slug]`): the problem, what I built at each layer, key decisions, screenshots and links.
+  Featured and client projects get a page; archive projects stay as a single row on the home page.
+- **Light and dark themes**: follows the system setting, with a toggle that remembers the choice and doesn't flash on load.
 
-### 1. Prerequisites
-Ensure you have Node.js 18+ and npm installed.
+## Stack
 
-```bash
-node -v
-npm -v
-```
+- [Next.js 16](https://nextjs.org) (App Router, Cache Components), React 19, TypeScript
+- Tailwind CSS v4
+- Instrument Serif and Instrument Sans through `next/font`
+- [Lucide](https://lucide.dev) icons
+- `next/og` for the share images
+- Deployed on Vercel
 
-### 2. Install Dependencies
+No animation or 3D libraries: the little motion there is uses plain CSS.
+
+## Getting started
+
+Requires Node.js 20.9 or newer.
+
 ```bash
 npm install
+npm run dev        # http://localhost:3000
 ```
 
-### 3. Run Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### 4. Build for Production
-```bash
-npm run build
-npm run start
-```
-
-### 5. Run Lint Check
 ```bash
 npm run lint
+npm run build
+npm run start      # serves the production build
 ```
 
----
+## Editing the content
 
-## ✍️ How to Edit Content
+All content lives in `src/data`. The pages read from these files, so content changes never need layout changes.
 
-All portfolio copy, project details, and technical notes are isolated in typed configuration files so you can modify text without editing React components:
+| File | What it holds |
+| --- | --- |
+| `src/data/profile.ts` | Name, title, value statement, about text, links, education, training, languages, photo and CV path |
+| `src/data/projects.ts` | Every project: cards, case-study pages and sitemap entries all come from here |
+| `src/data/skills.ts` | Skill groups and the "Currently exploring" line |
 
-1. **Home Page & General Profile Content**:
-   - File: [`src/content/siteContent.ts`](file:///d:/My_Projects/portfolio/src/content/siteContent.ts)
-   - Contains: Bio, contact info, headline, Selected Work descriptions, 8 backend perspective areas, architecture lifecycle stages, and technical toolkit categories.
+### Adding a project
 
-2. **E-Commerce Case Study Content**:
-   - File: [`src/content/ecommerceCaseStudy.ts`](file:///d:/My_Projects/portfolio/src/content/ecommerceCaseStudy.ts)
-   - Contains: Clean Architecture walkthrough, concurrency analysis, Stripe payment flow, testing matrix, and future improvements.
+Append one object to `projects` in `src/data/projects.ts`. Array order is display order.
 
----
+- `tier`: `"featured"` (large card), `"client"` (work for a real client) or `"archive"` (one compact row).
+- `layers`: what I built at each layer (`interface`, `api`, `data`). Leave out any layer that wasn't my work; its row won't be shown.
+- `caseStudy`: set to `false` to skip the `/projects/[slug]` page. Archive projects never get one.
+- `images`: put the files under `public/projects/` and give each one alt text and its real width and height.
 
-## 🖼 Where to Add Real Screenshots & Diagrams
+The case-study page, its share image and the sitemap entry appear automatically.
 
-When real screenshots or higher-resolution architecture diagrams are ready, place them in:
+### Photo and CV
+
+- Photo: `public/images/mohamed-portrait.jpg` (3:4). To use a new photo, update `profile.photo` with its path and size.
+  The home share image picks it up too.
+- CV: `public/Mohamed_Elbeek_CV.pdf`. Replace the file and keep the name, or change `profile.cvPath`.
+
+## Domain and SEO
+
+The site URL comes from one place, `src/lib/site.ts`:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```
-/public/projects/
+
+Without it, the Vercel URL above is used. Set it in the Vercel project settings once a custom domain exists.
+Metadata, canonical URLs, `sitemap.xml`, `robots.txt`, JSON-LD and the address printed on the share images all follow it.
+
+What's generated:
+
+- Page titles, descriptions and Open Graph / Twitter tags on every page
+- Share images: one for the home page and one per case study (`opengraph-image.tsx`)
+- Icons: an SVG favicon that follows the system theme, `favicon.ico`, an Apple touch icon and a web manifest
+- JSON-LD (`Person` and `WebSite`) on the home page
+
+The share images need static TTF fonts, which `next/og` can read; they live in `src/assets/fonts` (SIL Open Font License, see the README there).
+
+## Accessibility and motion
+
+- Semantic landmarks and headings, a skip link, visible keyboard focus, and alt text on every image
+- Text contrast meets WCAG AA in both themes
+- Motion is limited to a short hero entrance and the layer rows settling in as you scroll.
+  With `prefers-reduced-motion: reduce`, nothing moves.
+
+## Project structure
+
+```text
+src/
+  app/            routes, metadata files (icons, share images, sitemap, robots, manifest)
+    projects/[slug]/   case-study pages
+  components/     header, footer, hero, sections and the work / layers components
+  data/           profile, projects, skills (the content)
+  lib/            site URL and metadata helpers, theme script, share-image helpers, JSON-LD
+  assets/fonts/   TTF fonts for the share images
+public/           photo, CV, and project screenshots once added (public/projects/)
 ```
-Example files:
-- `/public/projects/ecommerce-architecture.png`
-- `/public/projects/concurrency-race-test.png`
-- `/public/projects/lexaguide-schema.png`
-
----
-
-## 📄 Updating the Curriculum Vitae (CV)
-
-The portfolio directly serves the CV from the public folder. To update it:
-1. Export your finalized PDF as `Mohamed_Elbeek_CV.pdf`.
-2. Replace the file at:
-   ```
-   /public/Mohamed_Elbeek_CV.pdf
-   ```
-All download buttons across the Hero, Navigation, About, and Contact sections link directly to this file.
-
----
-
-## 🌐 How to Deploy to Vercel
-
-1. Push your code to your GitHub repository:
-   ```bash
-   git add .
-   git commit -m "feat: complete portfolio phases 1, 2, and 3"
-   git push origin main
-   ```
-2. Go to [vercel.com](https://vercel.com) and log in with your GitHub account.
-3. Click **Add New Project** and import `portfolio`.
-4. Vercel automatically detects Next.js. Keep default settings:
-   - Framework Preset: **Next.js**
-   - Build Command: `next build`
-   - Output Directory: `.next`
-5. Click **Deploy**. Your site will be live on an HTTPS `.vercel.app` URL or your custom domain.
-
----
-
-## 📝 List of `[TODO]` Placeholders for Mohamed
-
-To finalize all personal details, check these placeholders:
-
-1. **E-Commerce Motivation**:
-   - `src/content/ecommerceCaseStudy.ts` → `meta.whyBuiltPlaceholder`
-   - *Placeholder*: `[TODO: Mohamed to fill in — one sentence on why you chose to build this project.]`
-2. **Architecture Module Example**:
-   - `src/content/ecommerceCaseStudy.ts` → `architecture.moduleExamplePlaceholder`
-   - *Placeholder*: `[TODO: Mohamed to fill in — optional: one concrete example of a module and how its layers look.]`
-3. **Token Rotation Mechanics**:
-   - `src/content/ecommerceCaseStudy.ts` → `security.rotationPlaceholder`
-   - *Placeholder*: `[TODO: Mohamed to fill in — one or two sentences on how rotation works in your implementation (what happens when an old refresh token is reused).]`
-4. **Concurrency Test**:
-   - `src/content/ecommerceCaseStudy.ts` → `concurrency.placeholderTest`
-   - *Placeholder*: `[TODO: Mohamed to fill in — optional: whether you have a concurrency test for this, and what it does.]`
-5. **Webhook State Transitions**:
-   - `src/content/ecommerceCaseStudy.ts` → `payments.webhookStatePlaceholder`
-   - *Placeholder*: `[TODO: Mohamed to fill in — optional: how order status changes based on webhook events.]`
-6. **Future Improvements Reflection**:
-   - `src/content/ecommerceCaseStudy.ts` → `reflection.placeholderImprovements`
-   - *Placeholder*: `[TODO: Mohamed to fill in — 2 or 3 honest items. Honest reflection reads as more credible than a perfect story.]`
-

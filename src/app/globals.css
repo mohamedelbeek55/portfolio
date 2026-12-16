@@ -155,25 +155,40 @@
   }
 }
 
-/* Layers strip: rows slide in one after another as the strip scrolls into
-   view. Pure CSS scroll timeline; browsers without support (and visitors
-   who prefer reduced motion) simply see the rows in place. */
+/* Layers strip: as the strip scrolls into view, each row's marker draws in and
+   the row settles into place, one after another. The motion is tied to scroll
+   position, so it never touches opacity: text stays fully readable wherever the
+   reader stops. Pure CSS scroll timeline; browsers without support (and
+   visitors who prefer reduced motion) simply see the rows in place. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .layers-strip {
       view-timeline-name: --layers-strip;
     }
-    .layers-strip .layers-row {
-      animation: layer-in linear both;
+    .layers-strip .layers-row,
+    .layers-strip .layers-marker {
       animation-timeline: --layers-strip;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
       animation-range: entry calc(10% + var(--row, 0) * 12%) entry calc(55% + var(--row, 0) * 12%);
+    }
+    .layers-strip .layers-row {
+      animation-name: layer-in;
+    }
+    .layers-strip .layers-marker {
+      animation-name: marker-in;
     }
   }
 }
 
 @keyframes layer-in {
   from {
-    opacity: 0;
-    transform: translateX(-16px);
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes marker-in {
+  from {
+    transform: scaleX(0);
   }
 }

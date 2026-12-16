@@ -1,7 +1,14 @@
 import type { MetadataRoute } from "next";
+import { caseStudySlugs } from "@/data/projects";
 import { siteUrl } from "@/lib/site";
 
-// Project case-study URLs are added from src/data/projects.ts in a later phase.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteUrl, changeFrequency: "monthly", priority: 1 }];
+  return [
+    { url: siteUrl, changeFrequency: "monthly", priority: 1 },
+    ...caseStudySlugs().map((slug) => ({
+      url: `${siteUrl}/projects/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
 }

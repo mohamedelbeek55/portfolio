@@ -2,9 +2,17 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { hasCaseStudy, linkLabels, type Project } from "@/data/projects";
 
-/** Case-study link (if the project has a page) followed by external links. */
-export function ProjectLinks({ project }: { project: Project }) {
-  const showCaseStudy = hasCaseStudy(project);
+/**
+ * Case-study link (if the project has a page) followed by external links.
+ * Pass `showCaseStudy={false}` on the case-study page itself.
+ */
+export function ProjectLinks({
+  project,
+  showCaseStudy = hasCaseStudy(project),
+}: {
+  project: Project;
+  showCaseStudy?: boolean;
+}) {
   if (!showCaseStudy && project.links.length === 0) return null;
 
   return (

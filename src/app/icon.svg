@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #ffffff; }
+    .ink { fill: none; stroke: #0f172a; }
+    .fill { fill: #0f766e; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #121821; }
+      .ink { stroke: #e6eaf0; }
+      .fill { fill: #2dd4bf; }
+    }
+  </style>
+  <clipPath id="c"><rect x="3" y="3" width="26" height="26" rx="7"/></clipPath>
+  <rect class="bg" x="3" y="3" width="26" height="26" rx="7"/>
+  <rect class="fill" x="3" y="3" width="15" height="9.7" clip-path="url(#c)"/>
+  <path class="ink" d="M3 12.3h26M3 20.7h26" stroke-width="2.6"/>
+  <rect class="ink" x="3" y="3" width="26" height="26" rx="7" stroke-width="3"/>
+</svg>

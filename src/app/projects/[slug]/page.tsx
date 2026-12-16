@@ -6,7 +6,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SplitSection } from "@/components/split-section";
 import { LayersStrip } from "@/components/work/layers-strip";
 import { ProjectLinks, StackList } from "@/components/work/project-links";
+import { profile } from "@/data/profile";
 import { caseStudySlugs, getProject, hasCaseStudy, projects, type Project } from "@/data/projects";
+import { openGraphBase } from "@/lib/site";
 
 export function generateStaticParams() {
   return caseStudySlugs().map((slug) => ({ slug }));
@@ -22,16 +24,19 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = findCaseStudy(slug);
   if (!project) return {};
+  const shareTitle = `${project.title} — case study by ${profile.name}`;
   return {
     title: `${project.title} — case study`,
     description: project.tagline,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
+      ...openGraphBase,
       type: "article",
-      title: `${project.title} — case study by Mohamed Elbeek`,
+      title: shareTitle,
       description: project.tagline,
       url: `/projects/${project.slug}`,
     },
+    twitter: { card: "summary_large_image", title: shareTitle, description: project.tagline },
   };
 }
 

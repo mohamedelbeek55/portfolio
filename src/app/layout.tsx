@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { siteUrl } from "@/lib/site";
+import { profile } from "@/data/profile";
+import { openGraphBase, siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -20,14 +21,16 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
-const title = "Mohamed Elbeek — Full-Stack Developer";
-const description =
-  "I build full-stack web apps end to end — clean, responsive interfaces on the front, secure and tested APIs behind them — and ship them to production.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: "%s | Mohamed Elbeek" },
-  description,
+  title: { default: siteTitle, template: `%s | ${profile.name}` },
+  description: siteDescription,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  keywords: [profile.name, profile.title, ...profile.stackLine, "Cairo"],
+  openGraph: { ...openGraphBase, type: "website", title: siteTitle, description: siteDescription },
+  twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
 };
 
 export const viewport: Viewport = {

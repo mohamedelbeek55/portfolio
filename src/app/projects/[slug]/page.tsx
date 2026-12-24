@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SplitSection } from "@/components/split-section";
 import { LayersStrip } from "@/components/work/layers-strip";
-import { ProjectLinks, StackList } from "@/components/work/project-links";
+import { ProjectActions, StackList } from "@/components/work/project-links";
 import { profile } from "@/data/profile";
 import { caseStudySlugs, getProject, hasCaseStudy, projects, type Project } from "@/data/projects";
 import { openGraphBase } from "@/lib/site";
@@ -88,7 +88,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
 
           <div className="mt-8 flex flex-col gap-6">
             <StackList stack={project.stack} label={`${project.title} stack`} />
-            <ProjectLinks project={project} showCaseStudy={false} />
+            <ProjectActions project={project} />
           </div>
         </header>
 

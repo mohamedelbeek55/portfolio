@@ -1,19 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
+import { GithubIcon } from "@/components/brand-icons";
 import { TechIcon } from "@/components/tech-icon";
 import { hasCaseStudy, linkLabels, type Project } from "@/data/projects";
 
-/**
- * Case-study link (if the project has a page) followed by external links.
- * Pass `showCaseStudy={false}` on the case-study page itself.
- */
-export function ProjectLinks({
-  project,
-  showCaseStudy = hasCaseStudy(project),
-}: {
-  project: Project;
-  showCaseStudy?: boolean;
-}) {
+/** Links on the home page cards: the case study (if there is one), then external links. */
+export function ProjectLinks({ project }: { project: Project }) {
+  const showCaseStudy = hasCaseStudy(project);
   if (!showCaseStudy && project.links.length === 0) return null;
 
   return (
@@ -55,6 +48,45 @@ export function ProjectLinks({
         </ul>
       )}
     </div>
+  );
+}
+
+/** External links as buttons, for the top of the case-study page. The live site leads. */
+export function ProjectActions({ project }: { project: Project }) {
+  if (project.links.length === 0) return null;
+
+  return (
+    <ul className="flex flex-wrap gap-2 sm:gap-3">
+      {project.links.map((link) => {
+        const isLive = link.kind === "live";
+        const Icon = link.kind === "api-docs" ? FileText : GithubIcon;
+        return (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group inline-flex h-12 items-center gap-2 rounded-full text-[0.9375rem] font-medium ${
+                isLive
+                  ? "bg-accent px-6 text-accent-ink transition-[filter] hover:brightness-110"
+                  : "border border-line-strong px-4 text-ink sm:px-5 transition-colors hover:border-accent hover:text-accent"
+              }`}
+            >
+              {!isLive && <Icon aria-hidden="true" className="size-4" />}
+              {link.label ?? linkLabels[link.kind]}
+              <span className="sr-only">: {project.title} (opens in a new tab)</span>
+              {isLive && (
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                />
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

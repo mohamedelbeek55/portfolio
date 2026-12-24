@@ -26,7 +26,7 @@ export const ogLayerMarker = {
   data: "rgba(15, 23, 42, 0.25)",
 } as const;
 
-/** "portfolio-alpha-liard-14.vercel.app", or the custom domain once it is set. */
+/** "mohamed-elbeek.vercel.app", or the custom domain once it is set. */
 export const siteHost = new URL(siteUrl).host;
 
 const fontDir = join(process.cwd(), "src/assets/fonts");

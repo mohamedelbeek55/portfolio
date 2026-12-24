@@ -1,16 +1,32 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { Fragment } from "react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { profile } from "@/data/profile";
-import { CopyEmailButton } from "./copy-email-button";
+import { CopyButton } from "./copy-button";
 
-const external = [
-  { label: "LinkedIn", href: profile.links.linkedin, Icon: LinkedinIcon },
-  { label: "GitHub", href: profile.links.github, Icon: GithubIcon },
-] as const;
+const { email, linkedin, github } = profile.links;
+const shortUrl = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
+
+const channels = [
+  { label: "Email", value: email, href: `mailto:${email}`, Icon: Mail, copy: email },
+  {
+    label: "LinkedIn",
+    value: shortUrl(linkedin).replace("linkedin.com", ""),
+    href: linkedin,
+    Icon: LinkedinIcon,
+    copy: linkedin,
+  },
+  {
+    label: "GitHub",
+    value: shortUrl(github).replace("github.com/", ""),
+    href: github,
+    Icon: GithubIcon,
+    copy: github,
+  },
+  { label: "CV", value: "Download as PDF", href: profile.cvPath, Icon: Download },
+];
 
 export function ContactSection() {
-  const { email } = profile.links;
-
   return (
     <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-5 sm:px-8">
       <div className="border-t border-line py-20 md:py-32">
@@ -24,46 +40,60 @@ export function ContactSection() {
           {profile.availability}. Email me, or find me on LinkedIn and GitHub.
         </p>
 
-        <div className="mt-12 flex flex-col items-start gap-5">
-          <a
-            href={`mailto:${email}`}
-            className="font-serif text-[clamp(1.75rem,6.5vw,4rem)] leading-tight break-all text-ink decoration-accent decoration-2 underline-offset-[10px] transition-colors hover:text-accent hover:underline sm:break-normal"
-          >
-            {email}
-          </a>
-          <CopyEmailButton email={email} />
-        </div>
-
-        <ul className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line pt-8">
-          {external.map(({ label, href, Icon }) => (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-10 items-center gap-2 font-medium text-ink transition-colors hover:text-accent"
+        <ul className="mt-12 grid gap-4 md:grid-cols-2">
+          {channels.map(({ label, value, href, Icon, copy }) => {
+            const external = href.startsWith("https://");
+            return (
+              <li
+                key={label}
+                className="group relative flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent sm:gap-4 sm:p-5"
               >
-                <Icon className="size-5" />
-                {label}
-                <ArrowUpRight
+                <span
                   aria-hidden="true"
-                  className="size-4 text-muted transition-[color,translate] duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                  strokeWidth={1.75}
-                />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-          <li>
-            <a
-              href={profile.cvPath}
-              download
-              className="inline-flex min-h-10 items-center gap-2 font-medium text-ink transition-colors hover:text-accent"
-            >
-              <Download aria-hidden="true" className="size-5" strokeWidth={1.75} />
-              Download CV
-            </a>
-          </li>
+                  className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent sm:size-12"
+                >
+                  <Icon className="size-5" strokeWidth={1.75} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  {/* The link's ::after covers the card, so the whole card is clickable. */}
+                  <a
+                    href={href}
+                    download={label === "CV" || undefined}
+                    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="block after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-accent"
+                  >
+                    <span className="flex items-center gap-1 text-sm text-muted">
+                      {label}
+                      {external && (
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.75}
+                        />
+                      )}
+                    </span>
+                    <span className="mt-0.5 block text-sm font-medium text-ink sm:text-base [overflow-wrap:anywhere]">
+                      {/* On very narrow screens an address breaks before the @, not mid-word. */}
+                      {value.split("@").map((part, i) => (
+                        <Fragment key={part}>
+                          {i > 0 && (
+                            <>
+                              <wbr />@
+                            </>
+                          )}
+                          {part}
+                        </Fragment>
+                      ))}
+                    </span>
+                    {external && <span className="sr-only">(opens in a new tab)</span>}
+                  </a>
+                </div>
+                {copy && (
+                  <CopyButton value={copy} label={label === "Email" ? "Copy email" : `Copy ${label} link`} />
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -192,3 +192,29 @@
     transform: scaleX(0);
   }
 }
+
+/* Reading progress along the header's bottom edge. Scroll-driven, no script;
+   hidden without scroll-timeline support or with reduced motion. */
+.scroll-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background-color: var(--accent);
+      transform-origin: left;
+      animation: progress-in linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes progress-in {
+  from {
+    transform: scaleX(0);
+  }
+}

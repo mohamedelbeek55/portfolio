@@ -1,5 +1,5 @@
 // Brand marks are not part of lucide-react, so they live here.
-type IconProps = { className?: string };
+type IconProps = { className?: string; strokeWidth?: number };
 
 export function GithubIcon({ className = "size-4" }: IconProps) {
   return (

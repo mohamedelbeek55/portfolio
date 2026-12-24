@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { TechIcon } from "@/components/tech-icon";
 import { hasCaseStudy, linkLabels, type Project } from "@/data/projects";
 
 /**
@@ -57,19 +58,18 @@ export function ProjectLinks({
   );
 }
 
-/** Plain stack list, separated by middle dots that trail (never lead a line). */
+/** The project's technologies as small tags with their logos. */
 export function StackList({ stack, label }: { stack: string[]; label: string }) {
   if (stack.length === 0) return null;
   return (
-    <ul aria-label={label} className="flex flex-wrap gap-y-1 text-sm text-muted">
-      {stack.map((tech, i) => (
-        <li key={tech} className="flex items-center whitespace-nowrap">
+    <ul aria-label={label} className="flex flex-wrap gap-1.5 text-[0.8125rem] text-ink/85">
+      {stack.map((tech) => (
+        <li
+          key={tech}
+          className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1 whitespace-nowrap"
+        >
+          <TechIcon name={tech} className="size-3.5" />
           {tech}
-          {i < stack.length - 1 && (
-            <span aria-hidden="true" className="px-2 text-line-strong">
-              ·
-            </span>
-          )}
         </li>
       ))}
     </ul>

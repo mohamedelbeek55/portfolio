@@ -1,4 +1,5 @@
 import { SplitSection } from "@/components/split-section";
+import { splitTech, TechIcon } from "@/components/tech-icon";
 import { layerMarker } from "@/components/work/layers-strip";
 import { currentlyExploring, skillGroups } from "@/data/skills";
 
@@ -6,7 +7,7 @@ export function SkillsSection() {
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <SplitSection id="skills" title="Skills" size="lg" className="py-20 md:py-28">
-        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-2">
           {skillGroups.map((group) => (
             <div key={group.title}>
               <h3 className="flex items-center gap-2.5 text-[0.8125rem] font-semibold tracking-wide text-ink uppercase">
@@ -19,14 +20,21 @@ export function SkillsSection() {
                 {group.title}
               </h3>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-lg border border-line bg-surface px-2.5 py-1 text-sm leading-snug text-ink/85"
-                  >
-                    {item}
-                  </li>
-                ))}
+                {group.items.map((item) => {
+                  const { name, detail } = splitTech(item);
+                  return (
+                    <li
+                      key={item}
+                      className="flex min-h-10 items-center gap-2.5 rounded-xl border border-line bg-surface px-3 py-1.5 text-sm leading-snug text-ink"
+                    >
+                      <TechIcon name={item} className="size-[1.125rem]" />
+                      <span>
+                        {name}
+                        {detail && <span className="text-[0.8125rem] text-muted"> ({detail})</span>}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

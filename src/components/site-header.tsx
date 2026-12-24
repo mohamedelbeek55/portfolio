@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { Download } from "lucide-react";
-import { profile, sections } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { MobileMenu } from "./mobile-menu";
+import { SiteNav } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 import { Wordmark } from "./wordmark";
 
@@ -11,24 +11,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Wordmark />
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {sections.map((s) => (
-              <li key={s.id}>
-                <Link
-                  href={`/#${s.id}`}
-                  className="group relative inline-flex h-10 items-center px-3 text-[0.9375rem] text-muted transition-colors hover:text-ink"
-                >
-                  {s.label}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-3 bottom-2 h-px origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out-soft group-hover:scale-x-100"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <SiteNav />
 
         <div className="flex items-center gap-1">
           <a
@@ -43,6 +26,7 @@ export function SiteHeader() {
           <MobileMenu />
         </div>
       </div>
+      <span aria-hidden="true" className="scroll-progress" />
     </header>
   );
 }

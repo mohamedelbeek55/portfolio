@@ -52,6 +52,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
   if (!project) notFound();
 
   const next = nextCaseStudy(project);
+  const cover = project.images?.[0];
   // A single-layer strip already says everything a small project's bullet
   // list would; only show the detailed list when it adds to the strip.
   const layerCount = Object.values(project.layers ?? {}).filter((l) => l?.length).length;
@@ -91,18 +92,28 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
           </div>
         </header>
 
-        {project.images?.[0] && (
-          <figure className="overflow-hidden rounded-3xl border border-line bg-surface">
+        {cover && (
+          <div className="relative mb-12 md:mb-16">
             <Image
-              src={project.images[0].src}
-              alt={project.images[0].alt}
-              width={project.images[0].width}
-              height={project.images[0].height}
+              src={cover.src}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
               sizes="(min-width: 1152px) 1088px, 100vw"
               preload
-              className="h-auto w-full"
+              className="h-auto w-full rounded-2xl border border-line bg-surface md:rounded-3xl"
             />
-          </figure>
+            {project.phone && (
+              <Image
+                src={project.phone.src}
+                alt={project.phone.alt}
+                width={project.phone.width}
+                height={project.phone.height}
+                sizes="(min-width: 1152px) 218px, 22vw"
+                className="absolute right-[4%] -bottom-6 h-auto w-[22%] rounded-xl border-2 border-bg shadow-[0_16px_48px_-12px_rgb(15_23_42/0.45)] md:-bottom-10 md:w-[20%] md:rounded-3xl md:border-4"
+              />
+            )}
+          </div>
         )}
 
         {project.problem && (
@@ -150,17 +161,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
 
         {project.images && project.images.length > 1 && (
           <SplitSection headingId="screens" title="Screens" className="py-12 md:py-16">
-            <div className="grid gap-6">
+            <div className="grid gap-10">
               {project.images.slice(1).map((img) => (
-                <figure key={img.src} className="overflow-hidden rounded-2xl border border-line bg-surface">
+                <figure key={img.src}>
                   <Image
                     src={img.src}
                     alt={img.alt}
                     width={img.width}
                     height={img.height}
-                    sizes="(min-width: 1152px) 800px, 100vw"
-                    className="h-auto w-full"
+                    sizes="(min-width: 1152px) 808px, (min-width: 768px) 64vw, 100vw"
+                    className="h-auto w-full rounded-2xl border border-line bg-surface"
                   />
+                  {img.caption && <figcaption className="mt-3 text-sm text-muted">{img.caption}</figcaption>}
                 </figure>
               ))}
             </div>

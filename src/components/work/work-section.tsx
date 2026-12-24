@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { hasCaseStudy, projectsByTier, type Project } from "@/data/projects";
 import { LayersStrip } from "./layers-strip";
+import { ProjectCover } from "./project-cover";
 import { ProjectLinks, StackList } from "./project-links";
 
 function FeaturedProject({ project, index }: { project: Project; index: number }) {
@@ -10,7 +11,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
       aria-labelledby={titleId}
       className="grid gap-8 border-t border-line py-12 md:grid-cols-12 md:gap-10 md:py-16"
     >
-      <div className="flex flex-col gap-5 md:col-span-5">
+      <div className="flex flex-col gap-5 md:sticky md:top-24 md:col-span-5 md:self-start">
         <p className="flex items-center gap-3 text-sm text-muted">
           <span aria-hidden="true" className="font-serif text-lg text-accent tabular-nums">
             {String(index + 1).padStart(2, "0")}
@@ -36,16 +37,20 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
           </p>
         )}
         <StackList stack={project.stack} label={`${project.title} stack`} />
-        <div className="mt-auto pt-2">
+        <div className="pt-2">
           <ProjectLinks project={project} />
         </div>
       </div>
 
-      {project.layers && (
-        <div className="md:col-span-7">
-          <LayersStrip layers={project.layers} />
-        </div>
-      )}
+      {/* On phones the cover moves above the text, so each project opens with its picture. */}
+      <div className="contents md:col-span-7 md:flex md:flex-col md:gap-5">
+        <ProjectCover
+          project={project}
+          sizes="(min-width: 1152px) 618px, (min-width: 768px) 56vw, 100vw"
+          className="order-first rounded-2xl border md:order-none"
+        />
+        {project.layers && <LayersStrip layers={project.layers} />}
+      </div>
     </article>
   );
 }
@@ -55,17 +60,24 @@ function ClientProject({ project }: { project: Project }) {
   return (
     <article
       aria-labelledby={titleId}
-      className="flex flex-col gap-5 rounded-3xl border border-line p-6 sm:p-8"
+      className="flex flex-col overflow-hidden rounded-3xl border border-line"
     >
-      <p className="text-sm text-muted">{project.badge}</p>
-      <h4 id={titleId} className="-mt-2 font-serif text-3xl leading-tight text-ink">
-        {project.title}
-      </h4>
-      <p className="leading-relaxed text-ink/85">{project.problem ?? project.tagline}</p>
-      {project.layers && <LayersStrip layers={project.layers} compact />}
-      <StackList stack={project.stack} label={`${project.title} stack`} />
-      <div className="mt-auto pt-1">
-        <ProjectLinks project={project} />
+      <ProjectCover
+        project={project}
+        sizes="(min-width: 1152px) 532px, (min-width: 768px) 48vw, 100vw"
+        className="border-b"
+      />
+      <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
+        <p className="text-sm text-muted">{project.badge}</p>
+        <h4 id={titleId} className="-mt-2 font-serif text-3xl leading-tight text-ink">
+          {project.title}
+        </h4>
+        <p className="leading-relaxed text-ink/85">{project.problem ?? project.tagline}</p>
+        {project.layers && <LayersStrip layers={project.layers} compact />}
+        <StackList stack={project.stack} label={`${project.title} stack`} />
+        <div className="mt-auto pt-1">
+          <ProjectLinks project={project} />
+        </div>
       </div>
     </article>
   );

@@ -61,7 +61,8 @@ Append one object to `projects` in `src/data/projects.ts`. Array order is displa
 - `tier`: `"featured"` (large card), `"client"` (work for a real client) or `"archive"` (one compact row).
 - `layers`: what I built at each layer (`interface`, `api`, `data`). Leave out any layer that wasn't my work; its row won't be shown.
 - `caseStudy`: set to `false` to skip the `/projects/[slug]` page. Archive projects never get one.
-- `images`: put the files under `public/projects/` and give each one alt text and its real width and height.
+- `images`: put the files under `public/projects/<slug>/` and give each one alt text and its real width and height.
+  The first one is the cover (16:10); the rest appear under Screens. `phone` is an optional phone screenshot.
 
 The case-study page, its share image and the sitemap entry appear automatically.
 
@@ -108,5 +109,5 @@ src/
   data/           profile, projects, skills (the content)
   lib/            site URL and metadata helpers, theme script, share-image helpers, JSON-LD
   assets/fonts/   TTF fonts for the share images
-public/           photo, CV, and project screenshots once added (public/projects/)
+public/           photo, CV and project screenshots (public/projects/)
 ```

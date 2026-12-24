@@ -42,9 +42,11 @@ export interface KeyDecision {
 }
 
 export interface ProjectImage {
-  /** Path under /public, e.g. "/projects/ecommerce/checkout.png". */
+  /** Path under /public, e.g. "/projects/sakan-arish/home.webp". */
   src: string;
   alt: string;
+  /** Shown under the image in the case study's Screens section. */
+  caption?: string;
   width: number;
   height: number;
 }
@@ -69,7 +71,10 @@ export interface Project {
   layers?: ProjectLayers;
   decisions?: KeyDecision[];
   links: ProjectLink[];
+  /** Screenshots. The first one (16:10) is the cover, on cards and at the top of the case study. */
   images?: ProjectImage[];
+  /** Phone screenshot, shown over the cover on the case-study page. */
+  phone?: ProjectImage;
   /** Generate a case-study page. Defaults to true for non-archive projects. */
   caseStudy?: boolean;
 }
@@ -145,6 +150,34 @@ export const projects: Project[] = [
       { kind: "api-docs", href: "https://ecommerce-api.hostless.app/api/docs", label: "API docs (Swagger)" },
       { kind: "repo-backend", href: "https://github.com/mohamedelbeek55/ecommerce-api-nestjs" },
     ],
+    images: [
+      {
+        src: "/projects/ecommerce-platform/home.webp",
+        alt: "The storefront home page: a furniture hero with Shop Collection and Create Account buttons",
+        width: 1760,
+        height: 1100,
+      },
+      {
+        src: "/projects/ecommerce-platform/products.webp",
+        alt: "Product listing with search, category, price and sort filters beside a grid of products",
+        caption: "Product listing with search, filters and sorting",
+        width: 1760,
+        height: 1100,
+      },
+      {
+        src: "/projects/ecommerce-platform/api-docs.webp",
+        alt: "Swagger documentation listing the cart, orders and Stripe payment endpoints",
+        caption: "The API documented in Swagger: cart, orders and payments",
+        width: 1760,
+        height: 916,
+      },
+    ],
+    phone: {
+      src: "/projects/ecommerce-platform/mobile.webp",
+      alt: "The storefront home page on a phone",
+      width: 640,
+      height: 1385,
+    },
   },
   {
     slug: "sakan-arish",
@@ -194,6 +227,27 @@ export const projects: Project[] = [
       { kind: "live", href: "https://sakan-arish.vercel.app/" },
       { kind: "repo", href: "https://github.com/mohamedelbeek55/sakan-arish" },
     ],
+    images: [
+      {
+        src: "/projects/sakan-arish/home.webp",
+        alt: "The Arabic home page with housing search filters by area, type and budget",
+        width: 1760,
+        height: 1100,
+      },
+      {
+        src: "/projects/sakan-arish/listings.webp",
+        alt: "Two student housing listings with photos, monthly price, location and a WhatsApp button",
+        caption: "Listings with price, location and a WhatsApp button",
+        width: 1760,
+        height: 1100,
+      },
+    ],
+    phone: {
+      src: "/projects/sakan-arish/mobile.webp",
+      alt: "The Arabic home page on a phone",
+      width: 640,
+      height: 1385,
+    },
   },
   {
     slug: "lexaguide",
@@ -232,6 +286,21 @@ export const projects: Project[] = [
       { kind: "repo-backend", href: "https://github.com/mohamedelbeek55/Graduation-Backend2" },
       { kind: "repo-frontend", href: "https://github.com/mohamedelbeek55/lexaguide-frontend" },
     ],
+    images: [
+      {
+        src: "/projects/lexaguide/services.webp",
+        alt: "The LexaGuide services: legal procedures, document generation, contract analysis, chat bot and Middle East law expert",
+        width: 1760,
+        height: 1100,
+      },
+      {
+        src: "/projects/lexaguide/login.webp",
+        alt: "The login form with email, password and a forgot-password link",
+        caption: "Sign-in, backed by the auth API",
+        width: 1760,
+        height: 1100,
+      },
+    ],
   },
 
   // ── Client work ───────────────────────────────────────────────────────────
@@ -254,6 +323,27 @@ export const projects: Project[] = [
       ],
     },
     links: [{ kind: "live", href: "https://minimal1.vercel.app/" }],
+    images: [
+      {
+        src: "/projects/minimal-be-creative/home.webp",
+        alt: "The Arabic home page for a kitchen and interior design business, over a photo of a kitchen",
+        width: 1760,
+        height: 1100,
+      },
+      {
+        src: "/projects/minimal-be-creative/services.webp",
+        alt: "The services carousel with kitchens, dressing rooms and bathrooms",
+        caption: "Services carousel",
+        width: 1760,
+        height: 1100,
+      },
+    ],
+    phone: {
+      src: "/projects/minimal-be-creative/mobile.webp",
+      alt: "The Arabic home page on a phone",
+      width: 640,
+      height: 1385,
+    },
   },
   {
     slug: "ahmed-elbeek-website",
@@ -267,6 +357,14 @@ export const projects: Project[] = [
       interface: ["Public company website", "QR code on the business card that opens the site"],
     },
     links: [{ kind: "live", href: "https://ahmed-elbeek-website.vercel.app/" }],
+    images: [
+      {
+        src: "/projects/ahmed-elbeek-website/home.webp",
+        alt: "The Arabic home page of the import and export company, over a photo of a truck yard at a border crossing",
+        width: 1760,
+        height: 1100,
+      },
+    ],
     // Not enough source material for a full page yet; the card links to the live site.
     caseStudy: false,
   },

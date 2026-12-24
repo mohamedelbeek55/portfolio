@@ -5,8 +5,8 @@
 // order. Nothing else needs to change: cards, case-study pages
 // (/projects/[slug]) and the sitemap all read from this file.
 //
-// Every fact here comes from PORTFOLIO_CONTEXT.md. Do not add numbers,
-// outcomes or technologies that are not in that file.
+// Every fact here comes from PORTFOLIO_CONTEXT.md or the project's own code.
+// Do not add numbers, outcomes or technologies that are in neither.
 // ============================================================================
 
 export type ProjectTier =
@@ -346,27 +346,78 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "ahmed-elbeek-website",
+    slug: "ahmed-elbeek-import-export",
     title: "Ahmed Elbeek Import & Export",
-    tagline: "The public website for an import and export company, reached from a QR code on the business card.",
+    tagline: "A public website and an internal operations system for an import and export company.",
     tier: "client",
-    badge: "Client website",
-    stack: [], // TODO(Mohamed): add the stack used for this site.
-    built: ["Public company website, reached via a QR code on the business card."],
+    badge: "Client website and internal system",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
+    problem:
+      "The company needed a public page its business card could lead to, and one place to run its truck convoys and work out their costs, from a phone as well as a desktop.",
+    built: [
+      "Website: Arabic (RTL) and English versions covering the company's services, the ports it works in and photos of its operations, with dark mode.",
+      "Website: WhatsApp contact, a contact card visitors can save, and a QR code on the business card that opens the site.",
+      "System: convoys grouped by port and by stage, from loading to entering the port to unloading, with a driver list for each one.",
+      "System: a cost calculator for freight, overnight stays, customs clearance and extra items, with a running total.",
+      "System: invoices and driver lists exported as PDF, with invoices shared to WhatsApp from the phone.",
+      "System: automated tests for the cost rules.",
+      "The system is internal to the company, so it isn't linked here, and its screenshots use made-up data.",
+    ],
     layers: {
-      interface: ["Public company website", "QR code on the business card that opens the site"],
+      interface: [
+        "Company website in Arabic (RTL) and English",
+        "Internal system for convoys, costs and PDF invoices, on phone and desktop",
+      ],
+      data: ["Supabase PostgreSQL: convoys, trucks, costs and issued documents"],
     },
-    links: [{ kind: "live", href: "https://ahmed-elbeek-website.vercel.app/" }],
+    decisions: [
+      {
+        title: "Overnight stays counted from the dates",
+        detail:
+          "The system works out the nights from the loading and unloading dates and leaves both of those days out, so nobody has to count them by hand.",
+      },
+      {
+        title: "Invoices sent as files, not links",
+        detail:
+          "On a phone, the invoice PDF goes through the native share sheet, so it reaches WhatsApp as an attachment. Browsers that can't share files download it instead.",
+      },
+    ],
+    links: [{ kind: "live", href: "https://ahmed-elbeek-website.vercel.app/", label: "Company website" }],
     images: [
       {
-        src: "/projects/ahmed-elbeek-website/home.webp",
+        src: "/projects/ahmed-elbeek-import-export/home.webp",
         alt: "The Arabic home page of the import and export company, over a photo of a truck yard at a border crossing",
         width: 1760,
         height: 1100,
       },
+      {
+        src: "/projects/ahmed-elbeek-import-export/system-convoys.webp",
+        alt: "The convoy list in Arabic, grouped into convoys still outside the port, inside the port and finished",
+        caption: "Internal system: convoys by port and stage (made-up data)",
+        width: 1760,
+        height: 1100,
+      },
+      {
+        src: "/projects/ahmed-elbeek-import-export/system-costs.webp",
+        alt: "The cost calculator, with loading and unloading dates and prices beside an invoice summary and total",
+        caption: "Internal system: cost calculator with a running total (made-up data)",
+        width: 1760,
+        height: 1100,
+      },
+      {
+        src: "/projects/ahmed-elbeek-import-export/system-invoice.webp",
+        alt: "An Arabic invoice with the company header, convoy details, itemised costs and the total due",
+        caption: "Internal system: the invoice, ready to share as a PDF (made-up data)",
+        width: 1456,
+        height: 1266,
+      },
     ],
-    // Not enough source material for a full page yet; the card links to the live site.
-    caseStudy: false,
+    phone: {
+      src: "/projects/ahmed-elbeek-import-export/mobile.webp",
+      alt: "The company's Arabic home page on a phone",
+      width: 640,
+      height: 1385,
+    },
   },
 
   // ── Archive ───────────────────────────────────────────────────────────────
